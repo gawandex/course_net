@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Details - TezTecch</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/course-details.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+        <div class="container">
+            
+            <a class="navbar-brand" href="index.html">
+    <img src="assets/images/tez-logo.png" alt="TezTecch Logo" class="logo-img">
+    <span class="logo-text">TezTecch</span>
+</a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="courses.html">Courses</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                            Categories
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="courses.html?category=business">Business</a></li>
+                            <li><a class="dropdown-item" href="courses.html?category=it">IT & Software</a></li>
+                            <li><a class="dropdown-item" href="courses.html?category=data">Data Analytics</a></li>
+                            <li><a class="dropdown-item" href="courses.html?category=design">Design</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html#contact">Contact</a>
+                    </li>
+                </ul>
+               <div class="d-flex align-items-center nav-buttons">
+    <a href="login.html" class="btn btn-login">Login</a>
+    <a href="signup.html" class="btn btn-signup">Sign Up</a>
+</div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Course Hero -->
+    <section class="course-hero">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8">
+                    <div class="breadcrumb-nav mb-4">
+                        <a href="index.html">Home</a>
+                        <i class="bi bi-chevron-right"></i>
+                        <a href="courses.html">Courses</a>
+                        <i class="bi bi-chevron-right"></i>
+                        <span id="courseBreadcrumb">Course Details</span>
+                    </div>
+                    
+                    <h1 class="course-hero-title" id="courseTitle"></h1>
+                    <p class="course-hero-subtitle" id="courseDescription"></p>
+                    
+                    <div class="course-meta-info">
+                        <div class="meta-item">
+                            <div class="course-rating">
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-half"></i>
+                                <span id="courseRating">4.8</span>
+                            </div>
+                            <span class="rating-count">(2,450 ratings)</span>
+                        </div>
+                        
+                        <div class="meta-item">
+                            <i class="bi bi-people"></i>
+                            <span id="studentCount">12,845 students</span>
+                        </div>
+                        
+                        <div class="meta-item">
+                            <i class="bi bi-clock"></i>
+                            <span id="courseDuration">40 hours</span>
+                        </div>
+                        
+                        <div class="meta-item">
+                            <i class="bi bi-bar-chart"></i>
+                            <span class="level-badge" id="courseLevel">Beginner</span>
+                        </div>
+                    </div>
+                    
+                    <div class="instructor-info">
+                        <img src="" alt="Instructor" id="instructorImage">
+                        <div>
+                            <p class="instructor-label">Created by</p>
+                            <h4 id="instructorName"></h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Course Content -->
+    <section class="course-content-section">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-8">
+                    <!-- What You'll Learn -->
+                    <div class="content-card">
+                        <h2 class="content-title">What You'll Learn</h2>
+                        <div class="row g-3" id="learnGrid">
+                        </div>
+                    </div>
+
+                    <!-- Course Overview -->
+                    <div class="content-card">
+                        <h2 class="content-title">Course Overview</h2>
+                        <p class="overview-text" id="overviewP1"></p>
+                        <p class="overview-text" id="overviewP2"></p>
+                        <p class="overview-text" id="overviewP3"></p>
+                    </div>
+
+                    <!-- Course Curriculum -->
+                    <div class="content-card">
+                        <h2 class="content-title">Course Curriculum</h2>
+                        <p class="mb-4" id="curriculumMeta"></p>
+                        
+                        <div class="accordion" id="curriculumAccordion">
+                        </div>
+                    </div>
+
+                    <!-- Instructor Section -->
+                    <div class="content-card">
+                        <h2 class="content-title">About the Instructor</h2>
+                        <div class="instructor-detail">
+                            <img src="" alt="Instructor" id="instructorDetailImage">
+                            <div class="instructor-detail-content">
+                                <h3 id="instructorDetailName"></h3>
+                                <p class="instructor-title" id="instructorTitle"></p>
+                                
+                                <div class="instructor-stats">
+                                    <div class="stat">
+                                        <i class="bi bi-star-fill"></i>
+                                        <span id="instructorRating"></span>
+                                    </div>
+                                    <div class="stat">
+                                        <i class="bi bi-people"></i>
+                                        <span id="instructorStudents"></span>
+                                    </div>
+                                    <div class="stat">
+                                        <i class="bi bi-play-circle"></i>
+                                        <span id="instructorCourses"></span>
+                                    </div>
+                                </div>
+                                
+                                <p class="instructor-bio" id="instructorBio"></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Reviews Section -->
+                    <div class="content-card">
+                        <h2 class="content-title">Student Reviews</h2>
+                        
+                        <div class="reviews-summary">
+                            <div class="rating-overview">
+                                <div class="rating-score" id="reviewScore"></div>
+                                <div class="rating-stars" id="reviewStars"></div>
+                                <p>Course Rating</p>
+                            </div>
+                            
+                            <div class="rating-breakdown" id="ratingBreakdown"></div>
+                        </div>
+                        
+                        <div class="reviews-list" id="reviewsList"></div>
+                    </div>
+                </div>
+
+                <!-- Sidebar -->
+                <div class="col-lg-4">
+                    <div class="course-sidebar sticky-top">
+                        <div class="course-card-preview">
+                            <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=400&h=250&fit=crop" alt="Course Preview">
+                            <div class="card-content">
+                                <div class="price-section">
+                                    <div class="current-price">₹89.99</div>
+                                    <div class="original-price">₹149.99</div>
+                                    <div class="discount-badge">40% OFF</div>
+                                </div>
+                                
+                                <a href="signup.html" class="btn btn-primary w-100 btn-lg mb-3">Enroll Now</a>
+                                <a href="#" class="btn btn-outline-primary w-100">Add to Wishlist</a>
+                                
+                                <div class="course-includes">
+                                    <h4>This course includes:</h4>
+                                    <ul>
+                                        <li><i class="bi bi-play-circle"></i> 40 hours on-demand video</li>
+                                        <li><i class="bi bi-file-earmark-text"></i> 50 downloadable resources</li>
+                                        <li><i class="bi bi-code-square"></i> 30 coding exercises</li>
+                                        <li><i class="bi bi-infinity"></i> Full lifetime access</li>
+                                        <li><i class="bi bi-phone"></i> Access on mobile and desktop</li>
+                                        <li><i class="bi bi-trophy"></i> Certificate of completion</li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="share-section">
+                                    <h4>Share this course:</h4>
+                                    <div class="share-buttons">
+                                        <a href="#"><i class="bi bi-facebook"></i></a>
+                                        <a href="#"><i class="bi bi-twitter"></i></a>
+                                        <a href="#"><i class="bi bi-linkedin"></i></a>
+                                        <a href="#"><i class="bi bi-envelope"></i></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+
+    <!-- Back to Top Button -->
+    <button id="backToTop" class="back-to-top">
+        <i class="bi bi-arrow-up"></i>
+    </button>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JS -->
+    <script src="assets/js/script.js"></script>
+    <script src="assets/js/courses detailed.js"></script>
+</body>
+</html>
+
+<!-- Footer -->
+    <footer class="footer" id="contact">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-4 col-md-6">
+                    <div class="footer-about">
+                        <a href="index.html" class="d-flex align-items-center mb-4">
+                            <img src="assets/images/tez-logo.png" alt="TezTecch Logo" class="logo-img me-2">
+                            <span class="logo-text">TezTecch</span>
+                        </a>
+                        <p>Empowering learners worldwide with high-quality education. Join thousands of students transforming their careers through our expert-led courses.</p>
+                                     </div>
+                </div>
+                
+                <div class="col-lg-2 col-md-6">
+                    <div class="footer-links">
+                        <h4>Company</h4>
+                        <ul>
+                            <li><a href="about.html">About Us</a></li>
+                            <li><a href="#contact">Contact</a></li>
+                            <li><a href="courses.html">Careers</a></li>
+                            <li><a href="press.html">Press</a></li>
+                            <li><a href="blog.html">Blog</a></li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="col-lg-2 col-md-6">
+                    <div class="footer-links">
+                        <h4>Resources</h4>
+                        <ul>
+                            <li><a href="courses.html">All Courses</a></li>
+                            <li><a href="insuter.html">Become Instructor</a></li>
+                            <li><a href="support.html">Help Center</a></li>
+                            <li><a href="support.html">FAQs</a></li>
+                            <li><a href="support.html">Support</a></li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="col-lg-2 col-md-6">
+                    <div class="footer-links">
+                        <h4>Legal</h4>
+                        <ul>
+                            <li><a href="trems.html">Terms of Service</a></li>
+                            <li><a href="trems.html">Privacy Policy</a></li>
+                            <li><a href="trems.html">Cookie Policy</a></li>
+                            <li><a href="trems.html">Refund Policy</a></li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="col-lg-2 col-md-6">
+                    <div class="footer-links">
+                        <h4>Contact</h4>
+                        <ul>
+                            <li><i class="bi bi-envelope"></i> hr@teztecch.com</li>
+                            <li><i class="bi bi-telephone"></i> 089566 10799</li>
+                            <li><i class="bi bi-geo-alt"></i> Plot 1/A/K, beside Gajanan Primary School, Ayodhya nagar,<br>Nagpur, Maharashtra 440024</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+    
+            <div class="footer-bottom">
+                <p>&copy; 2025 TezTecch. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
