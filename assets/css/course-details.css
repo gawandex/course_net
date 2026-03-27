@@ -94,7 +94,7 @@
 
 .instructor-label {
     font-size: 0.9rem;
-    color: rgba(8, 7, 7, 0.6);
+    color: white;
     margin-bottom: 0.3rem;
 }
 
@@ -102,6 +102,7 @@
     font-size: 1.2rem;
     font-weight: 700;
     margin: 0;
+    color: white;
 }
 
 /* Course Content Section */

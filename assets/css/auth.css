@@ -26,20 +26,24 @@
 }
 
 .auth-section {
-    padding: 40px 0 80px;
+    padding: 20px 0 40px;
 }
 
 
 .auth-card {
     background: white;
-    padding: 3.5rem 3rem;
-    border-radius: 24px;
+    padding: 2rem 1.5rem;
+    border-radius: 20px;
     box-shadow: var(--shadow-lg);
+    width: 100%;
+    max-width: 440px;
+    margin: 0 auto;
+    box-sizing: border-box;
 }
 
 .auth-header {
     text-align: center;
-    margin-bottom: 3rem;
+    margin-bottom: 1.8rem;
 }
 
 .auth-header h1 {
